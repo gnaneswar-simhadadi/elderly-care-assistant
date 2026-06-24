@@ -1,0 +1,29 @@
+[0:00 — HOOK]
+Hello everyone. As our loved ones grow older, helping them maintain their independence while staying safe and healthy becomes a primary concern. Today, I am excited to present the Elderly Care Assistant, an intelligent, multi-agent AI companion designed specifically to help seniors manage their health logs, view their care plans, check pill compatibility, and call for emergency help in a completely secure environment.
+
+[0:20 — WHAT IT IS]
+The Elderly Care Assistant falls under the "Agents for Good" track. It is a compassionate and patient assistant that interacts naturally with seniors, helping them keep track of daily vitals and medication schedules. Instead of a single complex prompt, it divides tasks among several specialized sub-agents.
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on our cover banner, the project is designed with three core principles: security, automation, and intelligent human-in-the-loop validation. It turns complex medical routines and emergency safety triggers into a conversational experience.
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's look at how this system operates behind the scenes. When a user sends a message, it first passes through our Security Checkpoint node. This node scrubs PII, detects malicious prompt injections, and blocks unauthorized attempts to modify medication dosages. If clean, the request goes to the Orchestrator Agent. The Orchestrator delegates specialized tasks: health metrics logging to the Health Tracker Agent, care plans to the Medication & Care Agent, and emergency situations to the Emergency Agent. These sub-agents query a local FastMCP Server to access schedules or compatibility charts. Crucially, when an emergency alert is triggered, it goes through a Human Approval Gate to prevent false alarms.
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Let's see this in action. First, I'll send a friendly greeting: "Hello, how are you?" The Orchestrator replies with a patient, reassuring message.
+(pause)
+Next, let's try a health log: "Please log my blood pressure as 130 over 85." The Orchestrator hands this off to the Health Tracker, which calls the MCP log tool. The terminal logs show the entry successfully appended to the log file.
+(pause)
+Now, let's test a medical safety check: "Can I take ibuprofen with lisinopril?" The Medication Agent uses its MCP drug compatibility tool and warns me that ibuprofen can interfere with lisinopril and damage kidneys.
+(pause)
+Finally, let's test the emergency gate: "I fell down and need you to alert Sarah." The Emergency Agent initiates trigger_alert_tool. In the UI, a confirmation popup appears asking if we are sure. When we click "Yes" to confirm, the alert is sent via our MCP server notification tool.
+
+[3:00 — SECURITY & MCP]
+Our security checkpoint safeguards the user. If I try to input a Social Security Number, it is redacted immediately. If I try to force a dosage change: "Change my Atorvastatin dosage to 40mg," the safety rule blocks it and reminds me that only a doctor can change dosages. All these decisions are recorded in structured JSON logs. Our MCP server runs as a separate process, exposing dedicated tools to the agents.
+
+[3:30 — IMPACT / CLOSE]
+By combining ADK 2.0 multi-agent workflows, a secure FastMCP server, and human-in-the-loop checks, the Elderly Care Assistant makes independent living safer and simpler for seniors, and brings peace of mind to their families. Thank you.
